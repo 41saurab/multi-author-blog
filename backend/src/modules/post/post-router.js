@@ -19,8 +19,8 @@ postRouter.post(
 	postCtrl.createPost,
 );
 postRouter.get("/me/all", checkLogin, postCtrl.getMyPosts);
-postRouter.get("/:postId", checkLogin, postCtrl.getPostById);
 postRouter.get("/:slug", checkLogin, postCtrl.getPostBySlug);
+postRouter.get("/:postId", checkLogin, postCtrl.getPostById);
 postRouter.put(
 	"/:postId",
 	checkLogin,

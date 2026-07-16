@@ -1,4 +1,5 @@
 import httpResponseMessage from "../../constants/http-response-message.js";
+import { viewHistorySvc } from "../view-history/view-history-service.js";
 import { postSvc } from "./post-service.js";
 
 class postController {
@@ -114,6 +115,13 @@ class postController {
 		try {
 			const { slug } = req.params;
 			const post = await postSvc.getPostBySlug(slug);
+
+			viewHistorySvc.recordView(post._id, {
+				userId: req.loggedInUser?._id || null,
+				ipAddress: req.ip,
+				userAgent: req.headers["user-agent"] || null,
+			});
+
 			res.json({
 				status: httpResponseMessage.post.fetchSuccess,
 				message: "Post fetched successfully",
