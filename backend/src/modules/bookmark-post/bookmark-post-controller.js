@@ -1,6 +1,4 @@
-import httpResponseCode from "../../constants/http-response-code.js";
 import httpResponseMessage from "../../constants/http-response-message.js";
-import { postModel } from "../post/post-model.js";
 import { bookmarkPostSvc } from "./bookmark-post-service.js";
 
 class bookmarkPostController {

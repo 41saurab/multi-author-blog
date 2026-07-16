@@ -1,9 +1,4 @@
-import httpResponseCode from "../../constants/http-response-code.js";
-import httpResponseMessage from "../../constants/http-response-message.js";
-import FileUploadService from "../../services/cloudinary-service.js";
-import { categoryModel } from "../category/cat-model.js";
 import { viewHistoryModel } from "./view-history-model.js";
-import slugify from "slugify";
 
 const DEDUP_WINDOW_HOURS = 24;
 
