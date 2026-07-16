@@ -99,6 +99,15 @@ const httpResponseMessage = {
 		toggleSuccess: "BOOKMARK_TOGGLE_SUCCESS",
 		fetchSuccess: "BOOKMARK_FETCH_SUCCESS",
 	},
+
+	// Tags
+	tag: {
+		createSuccess: "TAG_CREATE_SUCCESS",
+		updateSuccess: "TAG_UPDATE_SUCCESS",
+		deleteSuccess: "TAG_DELETE_SUCCESS",
+		fetchSuccess: "TAG_FETCH_SUCCESS",
+		listSuccess: "TAG_LIST_SUCCESS",
+	},
 };
 
 export default httpResponseMessage;
