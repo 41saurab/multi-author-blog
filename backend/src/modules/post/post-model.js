@@ -27,13 +27,13 @@ const postSchema = new mongoose.Schema(
 		},
 
 		category: {
-			type: Schema.Types.ObjectId,
+			type: mongoose.Schema.Types.ObjectId,
 			ref: "Category",
 			required: true,
 		},
 
 		author: {
-			type: Schema.Types.ObjectId,
+			type: mongoose.Schema.Types.ObjectId,
 			ref: "User",
 			required: true,
 		},

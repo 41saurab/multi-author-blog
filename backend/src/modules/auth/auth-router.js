@@ -8,7 +8,7 @@ import { checkPermission } from "../../middlewares/rbac-middleware.js";
 
 const authRouter = express.Router();
 
-authRouter.post("/register", uploadFile("image").single("image"), bodyValidator(userRegistrationDTO), authCtrl.register);
+authRouter.post("/register", uploadFile("image").single("avatar"), bodyValidator(userRegistrationDTO), authCtrl.register);
 authRouter.post("/login", bodyValidator(loginDTO), authCtrl.login);
 authRouter.get("/refresh-token", refreshToken, authCtrl.refreshToken);
 authRouter.post("/forgot-password", bodyValidator(forgotPasswordDTO), authCtrl.forgotPassword);

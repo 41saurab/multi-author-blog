@@ -64,6 +64,15 @@ const httpResponseMessage = {
 		fetchSuccess: "CATEGORY_FETCH_SUCCESS",
 		listSuccess: "CATEGORY_LIST_SUCCESS",
 	},
+
+	// Post
+	post: {
+		createSuccess: "CATEGORY_CREATE_SUCCESS",
+		updateSuccess: "CATEGORY_UPDATE_SUCCESS",
+		deleteSuccess: "CATEGORY_DELETE_SUCCESS",
+		fetchSuccess: "CATEGORY_FETCH_SUCCESS",
+		listSuccess: "CATEGORY_LIST_SUCCESS",
+	},
 };
 
 export default httpResponseMessage;

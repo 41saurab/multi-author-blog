@@ -1,14 +1,13 @@
 import httpResponseMessage from "../../constants/http-response-message.js";
 import { postSvc } from "./post-service.js";
 
-class postegoryController {
+class postController {
 	createPost = async (req, res, next) => {
 		try {
 			const coverImageFile = req.files?.coverImage?.[0] || null;
 			const contentImageFiles = req.files?.contentImages || [];
 
 			const post = await postSvc.createPost(req.body, req.loggedInUser._id, coverImageFile, contentImageFiles);
-
 			res.status(201).json({
 				status: httpResponseMessage.post.createSuccess,
 				message: "Post created successfully",
@@ -19,13 +18,77 @@ class postegoryController {
 		}
 	};
 
-	getCategories = async (req, res, next) => {
+	getMyPosts = async (req, res, next) => {
 		try {
-			const postegories = await postSvc.getCategories();
+			const page = req.query.page || 1;
+			const limit = req.query.limit || 10;
+			const skip = (page - 1) * limit;
+
+			const keyword = req.query.keyword || "";
+
+			let filter = {
+				author: req.loggedInUser._id,
+			};
+
+			if (keyword) {
+				filter.$or = [
+					{
+						title: new RegExp(keyword, "i"),
+					},
+					{
+						desc: new RegExp(keyword, "i"),
+					},
+					{
+						status: new RegExp(keyword, "i"),
+					},
+				];
+			}
+
+			const result = await postSvc.getPosts({ limit, skip, filter });
+			const totalCount = await postSvc.countPosts(filter);
+
 			res.json({
-				status: httpResponseMessage.postegory.listSuccess,
-				message: "Categories fetched successfully",
-				data: postegories,
+				status: httpResponseMessage.post.fetchSuccess,
+				message: "Your posts fetched successfully",
+				data: result,
+				options: {
+					page: page,
+					limit: limit,
+					totalCount: totalCount,
+					totalPages: Math.ceil(totalCount / limit),
+				},
+			});
+		} catch (exception) {
+			next(exception);
+		}
+	};
+
+	updatePost = async (req, res, next) => {
+		try {
+			const existingPost = await postSvc.getSinglePostById(req.params.postId);
+			const data = await postSvc.transformUpdatePost(req, existingPost);
+			const updatedPost = await postSvc.updatePost(req.params.postId, data);
+
+			res.json({
+				status: httpResponseMessage.success,
+				message: "Post updated successfully",
+				data: updatedPost,
+				options: null,
+			});
+		} catch (exception) {
+			next(exception);
+		}
+	};
+
+	deletePost = async (req, res, next) => {
+		try {
+			const postId = await postSvc.deletePostById(req.params.postId);
+
+			res.json({
+				status: httpResponseMessage.success,
+				message: "Post deleted successfully",
+				data: postId,
+				options: null,
 			});
 		} catch (exception) {
 			next(exception);
@@ -34,13 +97,13 @@ class postegoryController {
 
 	getPostById = async (req, res, next) => {
 		try {
-			const { id } = req.params;
-			const postegory = await postSvc.getPostById(id);
+			const postId = await postSvc.getSinglePostById(req.params.postId);
 
 			res.json({
-				status: httpResponseMessage.postegory.fetchSuccess,
+				status: httpResponseMessage.success,
 				message: "Post fetched successfully",
-				data: postegory,
+				data: postId,
+				options: null,
 			});
 		} catch (exception) {
 			next(exception);
@@ -50,39 +113,11 @@ class postegoryController {
 	getPostBySlug = async (req, res, next) => {
 		try {
 			const { slug } = req.params;
-			const postegory = await postSvc.getPostBySlug(slug);
+			const post = await postSvc.getPostBySlug(slug);
 			res.json({
-				status: httpResponseMessage.postegory.fetchSuccess,
+				status: httpResponseMessage.post.fetchSuccess,
 				message: "Post fetched successfully",
-				data: postegory,
-			});
-		} catch (exception) {
-			next(exception);
-		}
-	};
-
-	updatePost = async (req, res, next) => {
-		try {
-			const { id } = req.params;
-			const updatedPost = await postSvc.updatePost(id, req.body, req.loggedInUser._id);
-			res.json({
-				status: httpResponseMessage.postegory.updateSuccess,
-				message: "Post updated successfully",
-				data: updatedPost,
-			});
-		} catch (exception) {
-			next(exception);
-		}
-	};
-
-	deletePost = async (req, res, next) => {
-		try {
-			const { id } = req.params;
-			const deletedPost = await postSvc.deletePost(id, req.loggedInUser._id);
-			res.json({
-				status: httpResponseMessage.postegory.deleteSuccess,
-				message: "Post deleted successfully",
-				data: deletedPost,
+				data: post,
 			});
 		} catch (exception) {
 			next(exception);
@@ -90,4 +125,4 @@ class postegoryController {
 	};
 }
 
-export const postCtrl = new postegoryController();
+export const postCtrl = new postController();

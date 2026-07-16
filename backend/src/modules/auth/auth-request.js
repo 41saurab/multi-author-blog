@@ -40,7 +40,7 @@ export const userRegistrationDTO = Joi.object({
 		"string.uri": "Avatar must be a valid URL.",
 	}),
 
-	role: Joi.string().valid("user", "admin").optional().messages({
+	role: Joi.string().valid("user").optional().messages({
 		"any.only": "Role must be user or admin.",
 	}),
 });

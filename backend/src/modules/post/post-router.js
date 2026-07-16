@@ -18,10 +18,19 @@ postRouter.post(
 	bodyValidator(createPostDTO),
 	postCtrl.createPost,
 );
-postRouter.get("/", postCtrl.getCategories);
-postRouter.get("/:id", postCtrl.getPostById);
-postRouter.get("/:slug", postCtrl.getPostBySlug);
-postRouter.put("/:id", checkLogin, checkPermission(["admin"]), bodyValidator(updatePostDTO), postCtrl.updatePost);
-postRouter.delete("/:id", checkLogin, checkPermission(["admin"]), postCtrl.deletePost);
+postRouter.get("/me/all", checkLogin, postCtrl.getMyPosts);
+postRouter.get("/:postId", checkLogin, postCtrl.getPostById);
+postRouter.get("/:slug", checkLogin, postCtrl.getPostBySlug);
+postRouter.put(
+	"/:postId",
+	checkLogin,
+	uploadFile("image", 5).fields([
+		{ name: "coverImage", maxCount: 1 },
+		{ name: "contentImages", maxCount: 10 },
+	]),
+	bodyValidator(updatePostDTO),
+	postCtrl.updatePost,
+);
+postRouter.delete("/:postId", checkLogin, postCtrl.deletePost);
 
 export default postRouter;

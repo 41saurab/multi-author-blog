@@ -1,5 +1,7 @@
 import httpResponseCode from "../../constants/http-response-code.js";
 import httpResponseMessage from "../../constants/http-response-message.js";
+import FileUploadService from "../../services/cloudinary-service.js";
+import { categoryModel } from "../category/cat-model.js";
 import { postModel } from "./post-model.js";
 import slugify from "slugify";
 
@@ -31,8 +33,8 @@ class postService {
 			const slug = await this.generateUniqueSlug(data.title);
 			const status = data.status || "draft";
 
-			const coverImage = coverImageFile ? `/uploads/${coverImageFile.filename}` : null;
-			const images = (contentImageFiles || []).map((file) => `/uploads/${file.filename}`);
+			const coverImage = coverImageFile ? await FileUploadService.uploadFile(coverImageFile.path, "uploads") : null;
+			const images = await Promise.all((contentImageFiles || []).map((file) => FileUploadService.uploadFile(file.path, "uploads")));
 
 			const post = await postModel.create({
 				title: data.title,
@@ -55,22 +57,130 @@ class postService {
 		}
 	};
 
-	getCategories = async () => {
+	getPosts = async ({ limit = 10, skip = 0, filter = {} }) => {
 		try {
-			const postegories = await postModel.find().sort({ createdAt: -1 });
+			const data = await postModel.find(filter).limit(limit).skip(skip).sort({ createdAt: -1 });
+			return data;
+		} catch (exception) {
+			throw exception;
+		}
+	};
+
+	countPosts = async (filter) => {
+		try {
+			const totalCount = await postModel.countDocuments(filter);
+			return totalCount;
+		} catch (exception) {
+			throw exception;
+		}
+	};
+
+	getSinglePostById = async (postId) => {
+		try {
+			const data = await postModel.findById(postId);
+
+			if (!data) {
+				throw {
+					status: httpResponseMessage.notFound,
+					message: "Post not found",
+					statusCode: httpResponseCode.NOT_FOUND,
+				};
+			}
+
+			return data;
+		} catch (exception) {
+			throw exception;
+		}
+	};
+
+	transformUpdatePost = async (req, oldValue) => {
+		try {
+			const data = req.body;
+
+			const coverImageFile = req.files?.coverImage?.[0];
+			const contentImageFiles = req.files?.contentImages || [];
+
+			let coverImage = oldValue.coverImage;
+			if (coverImageFile) {
+				coverImage = `/uploads/${coverImageFile.filename}`;
+			}
+
+			let images = [...oldValue.images];
+
+			let removeImages = [];
+
+			if (data.removeImages) {
+				removeImages = Array.isArray(data.removeImages) ? data.removeImages : [data.removeImages];
+			}
+
+			if (contentImageFiles.length) {
+				const uploadedImages = contentImageFiles.map((file) => `/uploads/${file.filename}`);
+
+				images.push(...uploadedImages);
+			}
+
+			let slug = oldValue.slug;
+
+			if (data.title && data.title !== oldValue.title) {
+				slug = await this.generateUniqueSlug(data.title);
+			}
+
+			let publishedAt = oldValue.publishedAt;
+
+			if (data.status) {
+				if (data.status === "published" && !oldValue.publishedAt) {
+					publishedAt = new Date();
+				}
+
+				if (data.status !== "published") {
+					publishedAt = null;
+				}
+			}
+
 			return {
-				total: postegories.length,
-				postegories,
+				title: data.title ?? oldValue.title,
+				slug,
+				desc: data.desc ?? oldValue.desc,
+				content: data.content ?? oldValue.content,
+				category: data.category ?? oldValue.category,
+				status: data.status ?? oldValue.status,
+				publishedAt,
+				coverImage,
+				images,
 			};
 		} catch (exception) {
 			throw exception;
 		}
 	};
 
-	getPostById = async (id) => {
+	updatePost = async (id, data) => {
 		try {
-			const post = await postModel.findById(id);
-			console.log(post);
+			const updated = await postModel.findByIdAndUpdate(id, { $set: data }, { new: true });
+			if (!updated) {
+				throw {
+					status: httpResponseMessage.notFound,
+					message: "Post not updated",
+					statusCode: httpResponseCode.NOT_FOUND,
+				};
+			}
+
+			return updated;
+		} catch (exception) {
+			throw exception;
+		}
+	};
+
+	deletePostById = async (postId) => {
+		try {
+			const post = await postModel.findByIdAndDelete(postId);
+			if (!post) {
+				throw {
+					status: httpResponseMessage.notFound,
+					message: "Post not found",
+					statusCode: httpResponseCode.NOT_FOUND,
+				};
+			}
+
 			return post;
 		} catch (exception) {
 			throw exception;
@@ -80,38 +190,6 @@ class postService {
 	getPostBySlug = async (slug) => {
 		try {
 			const post = await postModel.findOne({ slug });
-			return post;
-		} catch (exception) {
-			throw exception;
-		}
-	};
-
-	updatePost = async (id, data, adminId) => {
-		try {
-			const slug = slugify(data.name, { lower: true, strict: true });
-
-			const existing = await postModel.findOne({
-				$or: [{ name: data.name }, { slug }],
-			});
-
-			if (existing) {
-				throw {
-					statusCode: httpResponseCode.CONFLICT,
-					status: httpResponseMessage.conflict,
-					message: "A post with this name already exists.",
-				};
-			}
-
-			const post = await postModel.findOneAndUpdate({ _id: id }, { name: data.name, slug, desc: data.desc || null, updatedBy: adminId }, { new: true });
-			return post;
-		} catch (exception) {
-			throw exception;
-		}
-	};
-
-	deletePost = async (id, adminId) => {
-		try {
-			const post = await postModel.findOneAndDelete({ _id: id });
 			return post;
 		} catch (exception) {
 			throw exception;
