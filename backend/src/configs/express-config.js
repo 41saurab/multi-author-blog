@@ -11,12 +11,12 @@ dotenv.config({ quiet: true });
 const app = express();
 
 app.use(
-  cors({
-    origin: process.env.FRONTEND_URL,
-    methods: ["GET", "POST", "DELETE", "PUT", "PATCH"],
-    allowedHeaders: ["Content-Type", "Authorization"],
-    credentials: true,
-  })
+	cors({
+		origin: process.env.FRONTEND_URL,
+		methods: ["GET", "POST", "DELETE", "PUT", "PATCH"],
+		allowedHeaders: ["Content-Type", "Authorization"],
+		credentials: true,
+	}),
 );
 
 app.use(express.json());
@@ -25,52 +25,52 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api/v1", router);
 
 app.use((req, res, next) => {
-  next({
-    statusCode: httpResponseCode.NOT_FOUND,
-    status: httpResponseMessage.notFound,
-    message: `${req.method} ${req.url} not found`,
-  });
+	next({
+		statusCode: httpResponseCode.NOT_FOUND,
+		status: httpResponseMessage.notFound,
+		message: `${req.method} ${req.url} not found`,
+	});
 });
 
 app.use((error, req, res, next) => {
-  console.log("Garbage error: ", error);
+	console.log("Garbage error: ", error);
 
-  let statusCode = error.statusCode || httpResponseCode.INTERNAL_SERVER_ERROR;
-  let status = error.status || httpResponseMessage.internalServerError;
-  let message = error.message || "Internal server error";
-  let data = error.detail || null;
+	let statusCode = error.statusCode || httpResponseCode.INTERNAL_SERVER_ERROR;
+	let status = error.status || httpResponseMessage.internalServerError;
+	let message = error.message || "Internal server error";
+	let data = error.detail || null;
 
-  if (error.code === 11000) {
-    statusCode = httpResponseCode.CONFLICT;
-    status = httpResponseMessage.conflict;
-    const field = Object.keys(error.keyPattern)[0];
-    const fieldLabel = field.charAt(0).toUpperCase() + field.slice(1);
-    message = `${fieldLabel} already registered`;
-    data = { [field]: `${fieldLabel} already registered` };
-  }
+	if (error.code === 11000) {
+		statusCode = httpResponseCode.CONFLICT;
+		status = httpResponseMessage.conflict;
+		const field = Object.keys(error.keyPattern)[0];
+		const fieldLabel = field.charAt(0).toUpperCase() + field.slice(1);
+		message = `${fieldLabel} already registered`;
+		data = { [field]: `${fieldLabel} already registered` };
+	}
 
-  if (error.name === "ValidationError") {
-    statusCode = httpResponseCode.BAD_REQUEST;
-    status = httpResponseMessage.validationFailed;
-    message = "Validation failed";
-    data = Object.keys(error.errors).reduce((acc, key) => {
-      acc[key] = error.errors[key].message;
-      return acc;
-    }, {});
-  }
+	if (error.name === "ValidationError") {
+		statusCode = httpResponseCode.BAD_REQUEST;
+		status = httpResponseMessage.validationFailed;
+		message = "Validation failed";
+		data = Object.keys(error.errors).reduce((acc, key) => {
+			acc[key] = error.errors[key].message;
+			return acc;
+		}, {});
+	}
 
-  if (error.name === "CastError") {
-    statusCode = httpResponseCode.BAD_REQUEST;
-    status = httpResponseMessage.validationFailed;
-    message = `Invalid ID format for field: ${error.path}`;
-  }
+	if (error.name === "CastError") {
+		statusCode = httpResponseCode.BAD_REQUEST;
+		status = httpResponseMessage.validationFailed;
+		message = `Invalid ID format for field: ${error.path}`;
+	}
 
-  res.status(statusCode).json({
-    status,
-    message,
-    data,
-    options: null,
-  });
+	res.status(statusCode).json({
+		status,
+		message,
+		data,
+		options: null,
+	});
 });
 
 export default app;
