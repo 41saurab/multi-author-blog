@@ -5,6 +5,7 @@ import postRouter from "../modules/post/post-router.js";
 import commentRouter from "../modules/comment/comment-router.js";
 import likeRouter from "../modules/like/like-router.js";
 import viewHistoryRouter from "../modules/view-history/view-history-router.js";
+import bookmarkPostRouter from "../modules/bookmark-post/bookmark-post-router.js";
 
 const router = express.Router();
 
@@ -14,5 +15,6 @@ router.use("/posts", postRouter);
 router.use("/comment", commentRouter);
 router.use("/like", likeRouter);
 router.use("/view-history", viewHistoryRouter);
+router.use("/bookmarks", bookmarkPostRouter);
 
 export default router;
