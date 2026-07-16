@@ -93,6 +93,12 @@ const httpResponseMessage = {
 	viewHistory: {
 		fetchSuccess: "VIEW_HISTORY_FETCH_SUCCESS",
 	},
+
+	// Bookmark
+	bookmark: {
+		toggleSuccess: "BOOKMARK_TOGGLE_SUCCESS",
+		fetchSuccess: "BOOKMARK_FETCH_SUCCESS",
+	},
 };
 
 export default httpResponseMessage;

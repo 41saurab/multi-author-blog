@@ -34,4 +34,4 @@ const viewHistorySchema = new mongoose.Schema(
 	},
 );
 
-export const viewHistoryModel = mongoose.model("PiewHistory", viewHistorySchema);
+export const viewHistoryModel = mongoose.model("ViewHistory", viewHistorySchema);
