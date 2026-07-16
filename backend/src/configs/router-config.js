@@ -4,6 +4,7 @@ import catRouter from "../modules/category/cat-router.js";
 import postRouter from "../modules/post/post-router.js";
 import commentRouter from "../modules/comment/comment-router.js";
 import likeRouter from "../modules/like/like-router.js";
+import viewHistoryRouter from "../modules/view-history/view-history-router.js";
 
 const router = express.Router();
 
@@ -12,5 +13,6 @@ router.use("/category", catRouter);
 router.use("/posts", postRouter);
 router.use("/comment", commentRouter);
 router.use("/like", likeRouter);
+router.use("/view-history", viewHistoryRouter);
 
 export default router;
