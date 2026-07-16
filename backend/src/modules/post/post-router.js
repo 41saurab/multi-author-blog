@@ -1,6 +1,5 @@
 import express from "express";
 import { checkLogin } from "../../middlewares/auth-middleware.js";
-import { checkPermission } from "../../middlewares/rbac-middleware.js";
 import { postCtrl } from "./post-controller.js";
 import { bodyValidator } from "../../middlewares/request-validator-middleware.js";
 import { createPostDTO, updatePostDTO } from "./post-request.js";

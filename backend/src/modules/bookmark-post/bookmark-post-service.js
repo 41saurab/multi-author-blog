@@ -1,7 +1,5 @@
 import httpResponseCode from "../../constants/http-response-code.js";
 import httpResponseMessage from "../../constants/http-response-message.js";
-import FileUploadService from "../../services/cloudinary-service.js";
-import { categoryModel } from "../category/cat-model.js";
 import { postModel } from "../post/post-model.js";
 import { bookmarkPostModel } from "./bookmark-post-model.js";
 
