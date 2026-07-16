@@ -88,6 +88,11 @@ const httpResponseMessage = {
 		toggleSuccess: "LIKE_TOGGLE_SUCCESS",
 		fetchSuccess: "LIKE_FETCH_SUCCESS",
 	},
+
+	// View History
+	viewHistory: {
+		fetchSuccess: "VIEW_HISTORY_FETCH_SUCCESS",
+	},
 };
 
 export default httpResponseMessage;
