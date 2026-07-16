@@ -11,7 +11,7 @@ class AuthService {
 		try {
 			const data = req.body;
 			const file = req.file;
-			const uploadedFile = file ? await FileUploadService.uploadFile(file.path, "/users") : null;
+			const uploadedFile = file ? await FileUploadService.uploadFile(file.path, "users") : null;
 
 			return {
 				username: data.username,

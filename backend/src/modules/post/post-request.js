@@ -29,8 +29,24 @@ export const createPostDTO = Joi.object({
 });
 
 export const updatePostDTO = Joi.object({
-	name: Joi.string().trim().min(2).max(255).optional().messages({
-		"string.empty": "Post name cannot be empty.",
+	title: Joi.string().trim().min(5).max(200).optional().messages({
+		"string.min": "Title must be at least 5 characters.",
+		"string.max": "Title must not exceed 200 characters.",
 	}),
+
 	desc: Joi.string().trim().max(300).allow(null, "").optional(),
-});
+
+	content: Joi.string().trim().min(20).optional().messages({
+		"string.min": "Content must be at least 20 characters.",
+	}),
+
+	category: Joi.string().regex(objectIdPattern).optional().messages({
+		"string.pattern.base": "Category must be a valid id.",
+	}),
+
+	status: Joi.string().valid("draft", "published", "archived").optional().messages({
+		"any.only": "Status must be draft, published, or archived.",
+	}),
+
+	removeImages: Joi.alternatives().try(Joi.array().items(Joi.string()), Joi.string()).optional(),
+}).min(1);
