@@ -82,6 +82,12 @@ const httpResponseMessage = {
 		fetchSuccess: "COMMENT_FETCH_SUCCESS",
 		listSuccess: "COMMENT_LIST_SUCCESS",
 	},
+
+	// Like
+	like: {
+		toggleSuccess: "LIKE_TOGGLE_SUCCESS",
+		fetchSuccess: "LIKE_FETCH_SUCCESS",
+	},
 };
 
 export default httpResponseMessage;
