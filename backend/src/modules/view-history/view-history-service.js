@@ -1,4 +1,5 @@
 import { viewHistoryModel } from "./view-history-model.js";
+import { postModel } from "../post/post-model.js";
 
 const DEDUP_WINDOW_HOURS = 24;
 

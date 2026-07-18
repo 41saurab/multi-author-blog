@@ -15,6 +15,7 @@ authRouter.post("/forgot-password", bodyValidator(forgotPasswordDTO), authCtrl.f
 authRouter.post("/reset-password", bodyValidator(resetPasswordDTO), authCtrl.resetPassword);
 authRouter.get("/me", checkLogin, authCtrl.getLoggedInUser);
 authRouter.get("/user-list", checkLogin, checkPermission(["admin"]), authCtrl.getUserList);
+authRouter.get("/public/:userId", authCtrl.getPublicProfile);
 authRouter.get("/:userId", checkLogin, authCtrl.getUserById);
 authRouter.put("/update-user/:userId", checkLogin, uploadFile("image").single("image"), bodyValidator(userUpdateDTO), authCtrl.updateUserById);
 

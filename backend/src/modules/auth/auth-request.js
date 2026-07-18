@@ -57,7 +57,7 @@ export const forgotPasswordDTO = Joi.object({
 export const resetPasswordDTO = Joi.object({
 	token: Joi.string().required(),
 	email: Joi.string().email().required(),
-	newPassword: Joi.string().required().messages({
+	newPassword: Joi.string().regex(passwordPattern).required().messages({
 		"string.empty": "Password is required.",
 		"string.pattern.base": "Password must be 8-25 chars with at least one uppercase, lowercase, number, and special character.",
 	}),
@@ -67,26 +67,14 @@ export const resetPasswordDTO = Joi.object({
 });
 
 export const userUpdateDTO = Joi.object({
-	fullName: Joi.string()
-		.regex(/^([A-Za-z]+(?:\s[A-Za-z]+){1,2})$/)
-		.optional()
-		.messages({ "string.pattern.base": "Full name must include first and last name." }),
-	email: Joi.string().email().optional(),
-	password: Joi.string().messages({
-		"string.empty": "Password is required.",
+	email: Joi.string().email().optional().messages({
+		"string.email": "Please provide a valid email address.",
+	}),
+	bio: Joi.string().max(500).allow(null, "").optional().messages({
+		"string.max": "Bio must not exceed 500 characters.",
+	}),
+	password: Joi.string().regex(passwordPattern).optional().messages({
 		"string.pattern.base": "Password must be 8-25 chars with at least one uppercase, lowercase, number, and special character.",
 	}),
 	confirmPassword: Joi.string().valid(Joi.ref("password")).when("password", { is: Joi.exist(), then: Joi.required() }).messages({ "any.only": "Passwords do not match." }),
-	gender: Joi.string()
-		.valid("male", "female", "other")
-		.messages({
-			"any.only": "Role must be customer or seller.",
-		})
-		.optional(),
-	role: Joi.string()
-		.valid("customer", "seller")
-		.messages({
-			"any.only": "Role must be customer or seller.",
-		})
-		.optional(),
-});
+}).min(1);

@@ -9,7 +9,7 @@ const catRouter = express.Router();
 
 catRouter.post("/", checkLogin, checkPermission(["admin"]), bodyValidator(createCategoryDTO), catCtrl.createCategory);
 catRouter.get("/", catCtrl.getCategories);
-catRouter.get("/:id", catCtrl.getCategoryById);
+catRouter.get("/id/:id", catCtrl.getCategoryById);
 catRouter.get("/:slug", catCtrl.getCategoryBySlug);
 catRouter.put("/:id", checkLogin, checkPermission(["admin"]), bodyValidator(updateCategoryDTO), catCtrl.updateCategory);
 catRouter.delete("/:id", checkLogin, checkPermission(["admin"]), catCtrl.deleteCategory);

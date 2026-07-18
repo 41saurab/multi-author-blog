@@ -69,6 +69,7 @@ class categoryService {
 			const slug = slugify(data.name, { lower: true, strict: true });
 
 			const existing = await categoryModel.findOne({
+				_id: { $ne: id },
 				$or: [{ name: data.name }, { slug }],
 			});
 
@@ -89,7 +90,24 @@ class categoryService {
 
 	deleteCategory = async (id, adminId) => {
 		try {
-			const category = await categoryModel.findOneAndDelete({ _id: id });
+			const category = await categoryModel.findById(id);
+			if (!category) {
+				throw {
+					statusCode: httpResponseCode.NOT_FOUND,
+					status: httpResponseMessage.notFound,
+					message: "Category not found.",
+				};
+			}
+
+			if (category.postCount > 0) {
+				throw {
+					statusCode: httpResponseCode.CONFLICT,
+					status: httpResponseMessage.conflict,
+					message: "Cannot delete a category that still has posts assigned to it.",
+				};
+			}
+
+			await categoryModel.findOneAndDelete({ _id: id });
 			return category;
 		} catch (exception) {
 			throw exception;

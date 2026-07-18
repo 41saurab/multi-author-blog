@@ -7,6 +7,7 @@ import { createTagDTO, setPostTagsDTO } from "./tag-request.js";
 const tagRouter = express.Router();
 
 tagRouter.get("/", tagCtrl.getAllTags);
+tagRouter.get("/post/:postId", tagCtrl.getTagsForPost);
 tagRouter.get("/:slug/posts", tagCtrl.getPostsByTagSlug);
 
 tagRouter.post("/", checkLogin, bodyValidator(createTagDTO), tagCtrl.createTag);

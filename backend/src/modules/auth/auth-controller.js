@@ -118,7 +118,7 @@ class AuthController {
 
 			await authSvc.sendForgotPasswordEmail({
 				email: user.email,
-				fullName: user.fullName,
+				fullName: user.username,
 				token: token,
 			});
 
@@ -135,7 +135,7 @@ class AuthController {
 			const { email, token, newPassword } = req.body;
 			const user = await authSvc.getUserByFilter({ email, passwordResetToken: token });
 
-			if (!user.passwordResetExpires || new Date() > user.expiryTime) {
+			if (!user.passwordResetExpires || new Date() > user.passwordResetExpires) {
 				throw {
 					statusCode: httpResponseCode.BAD_REQUEST,
 					status: httpResponseMessage.validationFailed,
@@ -148,7 +148,7 @@ class AuthController {
 				{
 					password: hashedPassword,
 					passwordResetToken: null,
-					expiryTime: null,
+					passwordResetExpires: null,
 				},
 				user._id,
 			);
@@ -197,6 +197,27 @@ class AuthController {
 		}
 	};
 
+	getPublicProfile = async (req, res, next) => {
+		try {
+			const { userId } = req.params;
+			const user = await authSvc.getUserByFilter({ _id: userId });
+
+			res.json({
+				status: httpResponseMessage.user.fetchSuccess,
+				message: "User fetched successfully",
+				data: {
+					_id: user._id,
+					username: user.username,
+					avatar: user.avatar,
+					bio: user.bio,
+				},
+				options: null,
+			});
+		} catch (exception) {
+			next(exception);
+		}
+	};
+
 	getUserById = async (req, res, next) => {
 		try {
 			const { userId } = req.params;
@@ -205,7 +226,15 @@ class AuthController {
 			res.json({
 				status: httpResponseMessage.user.fetchSuccess,
 				message: "User fetched successfully",
-				data: user,
+				data: {
+					_id: user._id,
+					username: user.username,
+					email: user.email,
+					avatar: user.avatar,
+					bio: user.bio,
+					role: user.role,
+					createdAt: user.createdAt,
+				},
 				options: null,
 			});
 		} catch (exception) {

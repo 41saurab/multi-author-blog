@@ -52,6 +52,29 @@ export const checkLogin = async (req, res, next) => {
 	}
 };
 
+
+export const optionalAuth = async (req, res, next) => {
+	try {
+		const authHeader = req.headers["authorization"];
+		if (!authHeader || !authHeader.startsWith("Bearer ")) {
+			return next();
+		}
+
+		const token = authHeader.split(" ")[1];
+		const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+		const user = await userModel.findById(decoded.sub).select("-password -activationToken -activationTokenExpires -passwordResetToken -passwordResetExpires");
+
+		if (user) {
+			req.loggedInUser = user;
+		}
+
+		next();
+	} catch (exception) {
+		next();
+	}
+};
+
 export const refreshToken = async (req, res, next) => {
 	try {
 		let refreshToken = req.headers["refresh"] || null;
