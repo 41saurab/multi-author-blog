@@ -19,6 +19,29 @@ class postController {
 		}
 	};
 
+
+	getPublicPosts = async (req, res, next) => {
+		try {
+			const page = Number(req.query.page) || 1;
+			const limit = Number(req.query.limit) || 10;
+			const category = req.query.category || null;
+			const author = req.query.author || null;
+			const keyword = req.query.keyword || null;
+			const sort = req.query.sort || "latest";
+
+			const result = await postSvc.listPublicPosts({ page, limit, category, author, keyword, sort });
+
+			res.json({
+				status: httpResponseMessage.post.fetchSuccess,
+				message: "Posts fetched successfully",
+				data: result.posts,
+				options: { pagination: result.pagination },
+			});
+		} catch (exception) {
+			next(exception);
+		}
+	};
+
 	getMyPosts = async (req, res, next) => {
 		try {
 			const page = req.query.page || 1;
@@ -31,6 +54,10 @@ class postController {
 				author: req.loggedInUser._id,
 			};
 
+			if (req.query.status) {
+				filter.status = req.query.status;
+			}
+
 			if (keyword) {
 				filter.$or = [
 					{
@@ -38,9 +65,6 @@ class postController {
 					},
 					{
 						desc: new RegExp(keyword, "i"),
-					},
-					{
-						status: new RegExp(keyword, "i"),
 					},
 				];
 			}
@@ -67,8 +91,9 @@ class postController {
 	updatePost = async (req, res, next) => {
 		try {
 			const existingPost = await postSvc.getSinglePostById(req.params.postId);
+			postSvc.assertOwnerOrAdmin(existingPost, req.loggedInUser);
 			const data = await postSvc.transformUpdatePost(req, existingPost);
-			const updatedPost = await postSvc.updatePost(req.params.postId, data);
+			const updatedPost = await postSvc.updatePost(req.params.postId, data, req.loggedInUser);
 
 			res.json({
 				status: httpResponseMessage.success,
@@ -83,7 +108,7 @@ class postController {
 
 	deletePost = async (req, res, next) => {
 		try {
-			const postId = await postSvc.deletePostById(req.params.postId);
+			const postId = await postSvc.deletePostById(req.params.postId, req.loggedInUser);
 
 			res.json({
 				status: httpResponseMessage.success,
@@ -114,7 +139,7 @@ class postController {
 	getPostBySlug = async (req, res, next) => {
 		try {
 			const { slug } = req.params;
-			const post = await postSvc.getPostBySlug(slug);
+			const post = await postSvc.getPostBySlug(slug, req.loggedInUser || null);
 
 			viewHistorySvc.recordView(post._id, {
 				userId: req.loggedInUser?._id || null,

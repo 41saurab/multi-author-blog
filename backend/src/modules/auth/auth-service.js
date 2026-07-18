@@ -16,9 +16,8 @@ class AuthService {
 			return {
 				username: data.username,
 				email: data.email,
-				role: data.role,
-				gender: data.gender,
-				image: uploadedFile,
+				bio: data.bio || "",
+				...(uploadedFile ? { avatar: uploadedFile } : {}),
 				password: bcrypt.hashSync(data.password, 10),
 			};
 		} catch (exception) {
@@ -112,7 +111,7 @@ class AuthService {
 
 	getListOfUsers = async (filter) => {
 		try {
-			const userList = await userModel.find(filter).sort({ fullName: "asc" });
+			const userList = await userModel.find(filter).select("-password -passwordResetToken -passwordResetExpires").sort({ username: "asc" });
 			return userList;
 		} catch (exception) {
 			throw exception;
@@ -126,11 +125,9 @@ class AuthService {
 			const uploadedFile = file ? await FileUploadService.uploadFile(file.path, "/users") : null;
 
 			return {
-				fullName: data.fullName || oldValue.fullName,
 				email: data.email || oldValue.email,
-				role: data.role || oldValue.role,
-				gender: data.gender || oldValue.gender,
-				image: uploadedFile || oldValue.image,
+				bio: data.bio ?? oldValue.bio,
+				avatar: uploadedFile || oldValue.avatar,
 				password: data.password ? bcrypt.hashSync(data.password, 12) : oldValue.password,
 			};
 		} catch (exception) {

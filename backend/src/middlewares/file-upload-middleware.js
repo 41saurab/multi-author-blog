@@ -4,7 +4,6 @@ import fs from "fs";
 import httpResponseCode from "../constants/http-response-code.js";
 import httpResponseMessage from "../constants/http-response-message.js";
 
-// Ensure upload directory exists
 const UPLOAD_DIR = "./public/uploads";
 if (!fs.existsSync(UPLOAD_DIR)) {
 	fs.mkdirSync(UPLOAD_DIR, { recursive: true });
