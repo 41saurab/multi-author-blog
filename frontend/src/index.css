@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/space-grotesk";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Space Grotesk Variable', ui-sans-serif, sans-serif;
+    --font-sans: 'Inter Variable', sans-serif;
+    --color-sidebar-ring: var(--sidebar-ring);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar: var(--sidebar);
+    --color-chart-5: var(--chart-5);
+    --color-chart-4: var(--chart-4);
+    --color-chart-3: var(--chart-3);
+    --color-chart-2: var(--chart-2);
+    --color-chart-1: var(--chart-1);
+    --color-ring: var(--ring);
+    --color-input: var(--input);
+    --color-border: var(--border);
+    --color-destructive: var(--destructive);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-accent: var(--accent);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-muted: var(--muted);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-secondary: var(--secondary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-primary: var(--primary);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-popover: var(--popover);
+    --color-card-foreground: var(--card-foreground);
+    --color-card: var(--card);
+    --color-foreground: var(--foreground);
+    --color-background: var(--background);
+    --color-moss: var(--moss);
+    --color-moss-foreground: var(--moss-foreground);
+    --color-ink: var(--ink);
+    --color-ink-soft: var(--ink-soft);
+    --color-paper: var(--paper);
+    --color-paper-dim: var(--paper-dim);
+    --radius-sm: calc(var(--radius) * 0.6);
+    --radius-md: calc(var(--radius) * 0.8);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) * 1.4);
+    --radius-2xl: calc(var(--radius) * 1.8);
+    --radius-3xl: calc(var(--radius) * 2.2);
+    --radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* Inkline discovery theme: a bright white canvas built for image-led
+   masonry, a raspberry-red primary for save/create actions, and an inky
+   teal second accent so the palette reads as a considered duo, not a
+   single-note default. */
+:root {
+    --background: #FFFFFF;
+    --foreground: #171412;
+    --paper: #FAFAFA;
+    --paper-dim: #F1F1F1;
+    --ink: #171412;
+    --ink-soft: #6B655F;
+    --card: #FFFFFF;
+    --card-foreground: #171412;
+    --popover: #FFFFFF;
+    --popover-foreground: #171412;
+    --primary: #E01144;
+    --primary-foreground: #FFF5F7;
+    --secondary: #FCE8ED;
+    --secondary-foreground: #7A0E2C;
+    --moss: #0E7C66;
+    --moss-foreground: #ECFBF6;
+    --muted: #F2F1EF;
+    --muted-foreground: #857E76;
+    --accent: #FDE1E8;
+    --accent-foreground: #7A0E2C;
+    --destructive: #C81E45;
+    --border: #EBE8E4;
+    --input: #EDEBE7;
+    --ring: #E01144;
+    --chart-1: #E01144;
+    --chart-2: #0E7C66;
+    --chart-3: #E8A33D;
+    --chart-4: #6B655F;
+    --chart-5: #857E76;
+    --radius: 1.1rem;
+    --sidebar: #FAFAFA;
+    --sidebar-foreground: #171412;
+    --sidebar-primary: #E01144;
+    --sidebar-primary-foreground: #FFF5F7;
+    --sidebar-accent: #FCE8ED;
+    --sidebar-accent-foreground: #7A0E2C;
+    --sidebar-border: #EBE8E4;
+    --sidebar-ring: #E01144;
+}
+
+.dark {
+    --background: #14100F;
+    --foreground: #F5F1EC;
+    --paper: #1A1614;
+    --paper-dim: #211B18;
+    --ink: #F5F1EC;
+    --ink-soft: #B8AFA6;
+    --card: #1D1917;
+    --card-foreground: #F5F1EC;
+    --popover: #1D1917;
+    --popover-foreground: #F5F1EC;
+    --primary: #FF4778;
+    --primary-foreground: #170307;
+    --secondary: #2B1D22;
+    --secondary-foreground: #FFD3DF;
+    --moss: #3FCDAA;
+    --moss-foreground: #05140F;
+    --muted: #251F1C;
+    --muted-foreground: #A99E93;
+    --accent: #2B1D22;
+    --accent-foreground: #FFD3DF;
+    --destructive: #FF6B8B;
+    --border: rgba(245, 241, 236, 0.12);
+    --input: rgba(245, 241, 236, 0.12);
+    --ring: #FF4778;
+    --chart-1: #FF4778;
+    --chart-2: #3FCDAA;
+    --chart-3: #F0BC66;
+    --chart-4: #B8AFA6;
+    --chart-5: #A99E93;
+    --sidebar: #1A1614;
+    --sidebar-foreground: #F5F1EC;
+    --sidebar-primary: #FF4778;
+    --sidebar-primary-foreground: #170307;
+    --sidebar-accent: #2B1D22;
+    --sidebar-accent-foreground: #FFD3DF;
+    --sidebar-border: rgba(245, 241, 236, 0.12);
+    --sidebar-ring: #FF4778;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    }
+  body {
+    @apply bg-background text-foreground;
+    }
+  html {
+    @apply font-sans;
+    }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: var(--font-heading);
+  }
+
+  /* Signature element: the pin. A masonry column layout plus a card that
+     lifts, tints its scrim, and reveals a floating save action on hover -
+     the thing this whole redesign is built around. */
+  .pin-columns {
+    column-count: 2;
+    column-gap: 1rem;
+  }
+  @media (min-width: 640px) {
+    .pin-columns { column-count: 3; }
+  }
+  @media (min-width: 1024px) {
+    .pin-columns { column-count: 4; }
+  }
+  @media (min-width: 1400px) {
+    .pin-columns { column-count: 5; }
+  }
+  .pin-item {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+  }
+
+  .pin-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.25rem;
+    background-color: var(--muted);
+    transition: box-shadow 0.28s ease, transform 0.28s ease;
+  }
+  .pin-card:hover {
+    box-shadow: 0 18px 32px -12px rgb(23 20 18 / 0.28);
+  }
+  .pin-card img {
+    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pin-card:hover img {
+    transform: scale(1.045);
+  }
+  .pin-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(23 20 18 / 0) 55%, rgb(23 20 18 / 0.55) 100%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  .pin-card:hover .pin-scrim {
+    opacity: 1;
+  }
+  .pin-save {
+    opacity: 0;
+    transform: translateY(4px) scale(0.94);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .pin-card:hover .pin-save,
+  .pin-save[data-saved="true"] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  /* Pill scroller for topic chips: horizontal, no visible scrollbar. */
+  .chip-scroller {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .chip-scroller::-webkit-scrollbar {
+    display: none;
+  }
+}
